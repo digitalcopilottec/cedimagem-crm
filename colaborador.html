@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEDIMAGEM - Colaborador</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="staff-page" data-page="staff">
+    <main class="staff-login" data-staff-login>
+      <section class="staff-login-art">
+        <img src="./assets/cedimagem-premium-hero.png" alt="Ambiente premium CEDIMAGEM" />
+        <div>
+          <span class="eyebrow">Operação interna</span>
+          <h1>CRM, clínica, agenda, estoque, pacientes e PDV em uma única central.</h1>
+        </div>
+      </section>
+      <form class="access-form staff-access" data-staff-form>
+        <img src="./assets/cedimagem-logo-nova.png" alt="CEDIMAGEM" />
+        <h2>Acesso colaborador</h2>
+        <p>Ambiente demonstrativo da equipe CEDIMAGEM.</p>
+        <label>
+          Login
+          <input data-staff-email type="email" value="equipe@cedimagem.com.br" autocomplete="username" />
+        </label>
+        <label>
+          Senha
+          <input data-staff-pass type="password" value="ced2026" autocomplete="current-password" />
+        </label>
+        <button class="btn primary full" type="submit">Entrar no dashboard</button>
+        <small>Demo: equipe@cedimagem.com.br / ced2026</small>
+      </form>
+    </main>
+
+    <main class="staff-app is-hidden" data-staff-app>
+      <aside class="staff-sidebar">
+        <a class="brand staff-brand" href="./index.html">
+          <img src="./assets/cedimagem-logo-nova.png" alt="CEDIMAGEM" />
+        </a>
+        <nav class="staff-nav">
+          <button class="active" type="button" data-staff-view="overview">Dashboard</button>
+          <button type="button" data-staff-view="crm">CRM</button>
+          <button type="button" data-staff-view="agenda">Agenda</button>
+          <button type="button" data-staff-view="pacientes">Pacientes</button>
+          <button type="button" data-staff-view="funcionarios">Funcionários</button>
+          <button type="button" data-staff-view="estoque">Estoque</button>
+          <button type="button" data-staff-view="pdv">PDV e caixa</button>
+        </nav>
+        <div class="sidebar-kpi">
+          <span>Caixa aberto</span>
+          <strong>R$ 8.420</strong>
+          <small>Recepção Caxias · turno manhã</small>
+        </div>
+      </aside>
+
+      <section class="staff-main">
+        <header class="staff-top">
+          <div>
+            <p class="eyebrow" data-staff-kicker>Central CEDIMAGEM</p>
+            <h1 data-staff-title>Dashboard operacional</h1>
+          </div>
+          <div class="staff-actions">
+            <button class="btn ghost" type="button" data-open-pdv>Nova venda</button>
+            <button class="btn primary" type="button" data-staff-logout>Sair</button>
+          </div>
+        </header>
+
+        <section class="staff-hero-card">
+          <img src="./assets/cedimagem-premium-hero.png" alt="Centro de imagem" />
+          <div>
+            <span>Hoje · 21/06/2026</span>
+            <h2>124 agendamentos, 38 leads ativos e 91% dos laudos no prazo.</h2>
+          </div>
+        </section>
+
+        <section class="staff-view active" id="overview">
+          <div class="metric-grid" data-staff-metrics></div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-head"><h2>Agenda inteligente</h2><span>Próximas 6 horas</span></div>
+              <div data-agenda-list></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>CRM em movimento</h2><span>Leads quentes</span></div>
+              <div data-hot-leads></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="staff-view" id="crm">
+          <div class="kanban" data-crm-kanban></div>
+        </section>
+
+        <section class="staff-view" id="agenda">
+          <div class="table-shell">
+            <table>
+              <thead><tr><th>Hora</th><th>Paciente</th><th>Exame</th><th>Unidade</th><th>Status</th></tr></thead>
+              <tbody data-agenda-table></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="staff-view" id="pacientes">
+          <div class="card-grid" data-patient-cards></div>
+        </section>
+
+        <section class="staff-view" id="funcionarios">
+          <div class="card-grid" data-staff-cards></div>
+        </section>
+
+        <section class="staff-view" id="estoque">
+          <div class="table-shell">
+            <table>
+              <thead><tr><th>Item</th><th>Categoria</th><th>Estoque</th><th>Mínimo</th><th>Status</th></tr></thead>
+              <tbody data-stock-table></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="staff-view" id="pdv">
+          <div class="pdv-grid">
+            <article class="panel">
+              <div class="panel-head"><h2>PDV de exames</h2><span>Venda rápida</span></div>
+              <div data-pdv-list></div>
+            </article>
+            <article class="panel receipt">
+              <div class="panel-head"><h2>Caixa</h2><span>Aberto</span></div>
+              <div data-receipt></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
